@@ -1,5 +1,5 @@
 Welcome to the Chrum wiki!
 ----
 == Table of Contents ==
-# [[1.Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]]
+# [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]]
 # to be prepared
