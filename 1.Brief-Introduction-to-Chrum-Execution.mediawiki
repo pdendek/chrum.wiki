@@ -1,0 +1,12 @@
+Belowe a brief description of the Chrum execution on [https://github.com/pdendek/chrum/tree/master/example sample data] is provided. Generally, Chrum can be used in two ways
+* (LIGHT EXECUTION) to generate ONLY workflow file
+* (FULL EXECUTION) to generate Execution Environment with multiple sets of workflow and configuration files followed by execution script
+
+== Using Chrum on given samples ==
+# Clone this repository into any localization ($CHRUM)
+# Launch Chrum 
+## FULL EXECUTION
+### Generate environment with command <code>python $CHRUM/full_chrum_action.py $CHRUM/example/config.chrum\</code> <code>$CHRUM/example/workflow.properties.chrum $CHRUM/example/workflow.xml.chrum</code>
+### Execute all workflows with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/execute-all-in-oozie.py</code>
+## LIGHT EXECUTION
+##* To be prepared
