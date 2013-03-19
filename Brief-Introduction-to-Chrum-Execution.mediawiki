@@ -7,6 +7,8 @@ Belowe a brief description of the Chrum execution on [https://github.com/pdendek
 # Launch Chrum 
 ## FULL EXECUTION
 ### Generate environment with command <code>python $CHRUM/full_chrum_action.py $CHRUM/example/config.chrum\</code> <code>$CHRUM/example/workflow.properties.chrum $CHRUM/example/workflow.xml.chrum</code>
-### Execute all workflows with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/execute-all-in-oozie.py</code>
+### Execute 
+#### ALL workflows with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/execute-all-in-oozie.py</code>
+#### GIVEN workflow with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/@PARAM_COMBINATION/execute-all-in-oozie.py</code>
 ## LIGHT EXECUTION
 ##* To be prepared
