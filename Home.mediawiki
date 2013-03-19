@@ -2,4 +2,4 @@ Welcome to the Chrum wiki!
 ----
 == Table of Contents ==
 # [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]]
-# to be prepared
+# [[Get-started-with-Chrum | Full introduction to Chrum]]
