@@ -1,5 +1,85 @@
 == Why Chrum? ==
+Chrum is the tool dedicated for
+# Workflow description simplification
+#* collapsing repetitive code (like loop statements or configuration information in workflow nodes)
+# Better experiment management
+#* creation of separate spaces for results and code used in a given time
+#* creation of separate spaces for each combination of parameters
 == How Chrum Works ==
+==== Workflow Generation ====
+In workflow file Chrum introduces three code structures:
+# ACTION
+# REPLACE
+# FORK_MERGE
+In case of any doubts, please refer to sample data and compare input and result files 
+====== ACTION block ======
+In Apache Oozie each action block has the same pattern:<br />
+<code><action name="this_node"></code><br />
+<code>...things to do...</code><br />
+<code><ok to="next_node"/></code><br />
+<code><error to="failure_node"/></code><br />
+<code></action></code><br />
+With Chrum you can abbreviate this with the following code:<br />
+<code># BEG:ACTION name=this_node ok=next_node error=failure_node</code><br />
+<code>...things to do...</code><br />
+<code># END:ACTION</code><br />
+====== REPLACE block ======
+Some parts of Apache Oozie code are very same in each block, e.g. configuration node. Thanks to Chrum you can paste portion of code wherever you need it, or extract crucial parts of code to one place in a file using REPLACE block.
+
+You can define portion of code and name it (e.g. <code>@CONFIG-1@</code>) in the following manner:<br />
+<code># BEG:REPLACE @CONFIG-1@</code><br />
+<code>                        <configuration></code><br />
+<code>                                <property></code><br />
+<code>                                        <name>mapred.job.queue.name</name></code><br />
+<code>                                        <value>${queueName}</value></code><br />
+<code>                                </property></code><br />
+<code>                                ...many more lines</code><br />
+<code>                        </configuration></code><br />
+<code># END:REPLACE</code><br />
+
+Then you can use named portion of code in other part of a code:<br />
+<code># BEG:ACTION name=docs2neigh_01 ok=assignAndCreateDocClassif_02 error=kill</code><br />
+<code>                @PIG_START@</code><br />
+<code>                        @PR-1@</code><br />
+<code>                        @CONFIG-1@</code><br />
+<code>                        @WF-1@</code><br />
+<code>                @PIG_END@</code><br />
+<code># END:ACTION</code><br />
+
+====== FORK_MERGE block ======
+On many occasions you may want to execute same action but with different parameter (e.g. proceeding 5-fold-cross-validation you want to proceed the same action on each fold). To do so you may use FORK_MERGE block.
+It is the very same situation when normally you use <code>for</code> statement. FORK_MERGE enable you to execute a set of <code>for</code>s with an action, for example let's take following code:<br />
+<code># BEG:FORK_MERGE name=enrich_04 node_after_join=buildModel_05 error=kill</code><br />
+<code>@fold@ 0 1 2 3 4</code><br />
+<code>@lev@ Te Tr</code><br />
+<code>                @PIG_START@</code><br />
+<code>                        @CONFIG-1@</code><br />
+<code>                        <script>${pigScriptsDir}/1_MODEL_CREATE_04_enrich.pig</script></code><br />
+<code>                        <param>dc_m_hdfs_neighs=${dc_m_hdfs_neighs}_@lev@_@fold@</param></code><br />
+<code>                @PIG_END@</code><br />
+<code># END:FORK_MERGE</code><br />
+Which represent following:<br />
+<code>for fold in 0 1 2 3 4{#first for</code><br />
+<code>for lev in Te Tr{#second for</code><br />
+<code>doSomeAction(fold,lev)</code><br />
+<code>}#second for</code><br />
+<code>}#first for</code><br />
+After the first line of FORK_MERGE block, variables values are present in each line (<code>@param@ val1[ valN]*</code>).
+From the first line, where no variable is defined action block code is defined (similar to ACTION BLOCK content). This is translated into to following:
+# auxiliary '''fork node''' leading to generated action nodes
+# '''action nodes''', where each node has substituted variables, e.g. one of nodes will have <code>@lev@</code> changed into <code>Tr</code> and <code>@fold@</code> into <code>2</code>. After successful execution of a node transition to '''merge node''' occurs, otherwise to '''error_node'''
+# '''merge node''' is an auxiliary node. When transition from all '''action nodes''' come to this node, transition to node_after_join occurs.
+==== Experiment Management ====
+<!---
+Chrum Execution Manager (CEM) copy all indicated files to a HDFS localization and creates local
+
+Chrum Execution Manager (CEM) takes 
+* Chrum Config
+* Apache Oozie Workflow with Chrum annotations
+* Apache Oozie Workflow Properties with Chrum annotations
+Chrum Annotations in Apache Oozie Workflow Properties file allow to give a set of values to a given parameter.
+Normally Properties are listed in Bash-wise style, e.g. <code>prop=val1</code> and if you want to check several values you need to create a few properties files. In Chrum you can write give a set of values e.g. <code>@prop@ val1 val2 valN</code> and CEM will create all combinations of properties' values automatically. Moreover, Chrum add to properties files the property <code>COMPILATION_TIME</code> (time of execution Chrum script), <code>PARAMETER_COMBINATION</code>
+--->
 == How To Prepare Files ==
 ==== Chrum Config Prepararion ====
 ==== Workflow Prepraration ====
