@@ -8,10 +8,11 @@ Chrum is the tool dedicated for
 == How Chrum Works ==
 ==== Workflow Generation ====
 In workflow file Chrum introduces three code structures:
-# ACTION
 # REPLACE
+# ACTION
 # FORK_MERGE
-In case of any doubts, please refer to [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]] to check conversion of input file
+In case of any doubts, please refer to [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]] to check conversion of input file.
+It should be stressed in this place that transformations are done in the sequence above.
 ====== ACTION block ======
 In Apache Oozie each action block has the same pattern:<br />
 <code><action name="this_node"></code><br />
@@ -70,17 +71,30 @@ From the first line, where no variable is defined action block code is defined (
 # '''action nodes''', where each node has substituted variables, e.g. one of nodes will have <code>@lev@</code> changed into <code>Tr</code> and <code>@fold@</code> into <code>2</code>. After successful execution of a node transition to '''merge node''' occurs, otherwise to '''error_node'''
 # '''merge node''' is an auxiliary node. When transition from all '''action nodes''' come to this node, transition to node_after_join occurs.
 ==== Experiment Management ====
-<!---
-Chrum Execution Manager (CEM) copy all indicated files to a HDFS localization and creates local
-
-Chrum Execution Manager (CEM) takes 
-* Chrum Config
-* Apache Oozie Workflow with Chrum annotations
+<!--
+When you want to check impact of parameters' values on an output normally you have to copy/paste code N-times and manage localization of results by hand, which is inconvenient. To do this in easy way you can use Chrum. Chrum Execution Manager (CEM) takes three files:
+* Chrum Config, which contains:
+*# HDFS localization of the workflows (on HDFS: HDFS=/user/me/workflows)
+*# PROJECT_NAME (e.g. PROJECT_NAME=myproject)
+*# LOCAL_TRIGGER (on FILE: LOCAL_TRIGGER=/home/me/trigger/)
+*# OOZIE_SERVER (e.g. OOZIE_SERVER=localhost.localdomain)
+*# OOZIE_PORT (e.g. OOZIE_PORT=11000)
+*# any folder or file you want to copy
+*#* <code>lib <- /usr/lib/pig/pig-0.9.2-cdh4.0.1.jar,/home/me/jars/*</code> will pass to appropriate localization on HDFS folder <code>lib</code> with file pig-0.9.2-cdh4.0.1.jar and all content from folder <code>/home/me/jars/*</code>
+*#* like this you can pass any content (e.g. pig scripts, java files, personal notes, etc.) to folder with any name and associate it with all variants of your project execution
+* Apache Oozie Workflow with Chrum annotations (described in [[workflow generation]])
 * Apache Oozie Workflow Properties with Chrum annotations
-Chrum Annotations in Apache Oozie Workflow Properties file allow to give a set of values to a given parameter.
-Normally Properties are listed in Bash-wise style, e.g. <code>prop=val1</code> and if you want to check several values you need to create a few properties files. In Chrum you can write give a set of values e.g. <code>@prop@ val1 val2 valN</code> and CEM will create all combinations of properties' values automatically. Moreover, Chrum add to properties files the property <code>COMPILATION_TIME</code> (time of execution Chrum script), <code>PARAMETER_COMBINATION</code>
---->
+
+Having those information CEM creates 
+# files on HDFS
+#* folder on HDFS, i.e. $HDFS/$PROJECT_NAME/$COMPILATION_TIME/default (where $COMPILATION_TIME is a time of executing CEM), which contains all folders mentioned in Chrum Config (like <code>lib</code>, <code>scripts</code>, etc.)
+# files on local file system
+#* folder on local file system, i.e. $LOCAL_TRIGGER/$PROJECT_NAME/$COMPILATION_TIME/
+
+copy scripts and libraries to the given localization in HDFS and generates ignition scripts in local file system (pointed in Chrum Config). Then you can execute one variant of configuration or all of them. Each execution (with its results) is stored in HDFS.
+
 == How To Prepare Files ==
 ==== Chrum Config Prepararion ====
 ==== Workflow Prepraration ====
 ==== Workflow Properties Prepraration ====
+-->
