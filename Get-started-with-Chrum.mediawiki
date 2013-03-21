@@ -106,4 +106,5 @@ copy scripts and libraries to the given localization in HDFS and generates ignit
 == How To Prepare Files ==
 ==== Chrum Config Prepararion ====
 ==== Workflow Prepraration ====
+Follow instruction from [[Get-started-with-Chrum#workflow-generation | this section]]
 ==== Workflow Properties Prepraration ====
