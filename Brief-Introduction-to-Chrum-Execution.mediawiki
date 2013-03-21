@@ -6,9 +6,11 @@ Belowe a brief description of the Chrum execution on [https://github.com/pdendek
 # Clone this repository into any localization ($CHRUM)
 # Launch Chrum 
 ## FULL EXECUTION
-### Generate environment with command <code>python $CHRUM/full_chrum_action.py $CHRUM/example/config.chrum\</code> <code>$CHRUM/example/workflow.properties.chrum $CHRUM/example/workflow.xml.chrum</code>
+### Generate execution environment with the command <code>python $CHRUM/src/full_chrum_action.py $CHRUM/example/config.chrum\</code> <code>$CHRUM/example/workflow.properties.chrum $CHRUM/example/workflow.xml.chrum</code>
 ### Execute 
 #### ALL workflows with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/execute-all-in-oozie.py</code>
 #### GIVEN workflow with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/@PARAM_COMBINATION/execute-all-in-oozie.py</code>
-## LIGHT EXECUTION
-##* To be prepared
+## LIGHT EXECUTION (ONLY a workflow)
+### Print generated workflow to a console with command <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/train.cluster.properties\</code> <code>$CHRUM/example/workflow.xml.chrum</code>
+### Write a generated workflow to </code>/tmp/wf.xml</code> if the file does not exists already <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/train.cluster.properties \</code> <code>$CHRUM/example/workflow.xml.chrum /tmp/wf.xml</code>
+### Write a generated workflow to <code>/tmp/wf.xml</code> even if the file have already exist <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/train.cluster.properties \</code> <code>$CHRUM/example/workflow.xml.chrum /tmp/wf.xml !</code>
