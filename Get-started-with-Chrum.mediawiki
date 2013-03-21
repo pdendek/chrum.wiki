@@ -105,6 +105,15 @@ copy scripts and libraries to the given localization in HDFS and generates ignit
 
 == How To Prepare Files ==
 ==== Chrum Config Prepararion ====
+Follow instruction from [[Get-started-with-Chrum#experiment-management | this section]]
 ==== Workflow Prepraration ====
 Follow instruction from [[Get-started-with-Chrum#workflow-generation | this section]]
 ==== Workflow Properties Prepraration ====
+Create regular property file for Oozie.<br />
+Normally you can define variable and its value by a string <code>var=val1</code> or using variables defined earlier <code>var2=${var1}/results</code><br />
+If you are going to use CEM you may assign multiple values to a variable in the following way <code>@var@ val1 val2     val15</code><br />
+Remember that during CEM execution additional variables are created, which are:
+# <code>COMPILATION_TIME</code>, e.g. <code>COMPILATION_TIME=1363880958.2</code>
+# <code>PARAMETER_COMBINATION<code>, e.g. <code>PARAMETER_COMBINATION=1,10,0.1,lzo,5,3</code>
+# <code>EXECUTION_TIME</code>, e.g. <code>COMPILATION_TIME=1363880958.4</code>
+so you may assume that they exist and use them e.g. for other variables composition
