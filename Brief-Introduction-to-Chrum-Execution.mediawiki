@@ -11,7 +11,7 @@ Belowe a brief description of the Chrum execution on [https://github.com/pdendek
 #### ALL workflows with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/execute-all-in-oozie.py</code>
 #### GIVEN workflow with command <code>python /tmp/trigger/$PROJECT_NAME/$COMPILATION_TIME/$PARAM_COMBINATION/execute-in-oozie.py</code>
 ## LIGHT EXECUTION (ONLY a workflow)
-### Print generated workflow to a console with command <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/only_wf.properties\</code> <code>$CHRUM/example/workflow.xml.chrum</code>
+### Print generated workflow to a console with command <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/only_wf.properties <!--\</code> <code>-->$CHRUM/example/workflow.xml.chrum</code>
 ### Write a generated workflow to </code>/tmp/wf.xml</code> if the file does not exists already <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/only_wf.properties \</code> <code>$CHRUM/example/workflow.xml.chrum /tmp/wf.xml</code>
 ### Write a generated workflow to <code>/tmp/wf.xml</code> even if the file have already exist <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/only_wf.properties \</code> <code>$CHRUM/example/workflow.xml.chrum /tmp/wf.xml !</code>
 
