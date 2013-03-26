@@ -16,4 +16,4 @@ Belowe a brief description of the Chrum execution on [https://github.com/pdendek
 ### Write a generated workflow to <code>/tmp/wf.xml</code> even if the file have already exist <code>python $CHRUM/src/only_workflow_generation.py $CHRUM/example/train.cluster.properties \</code> <code>$CHRUM/example/workflow.xml.chrum /tmp/wf.xml !</code>
 
 == Screencast: Chrum workflow syntax  ==
-[https://www.dropbox.com/s/2ytt0k97lkud8au/5-cut-project.mov About Chrum syntax for workflow generation]
+[https://www.dropbox.com/s/4fxlgx3le27sg3m/ChrumSyntax.mov About Chrum syntax for workflow generation]
