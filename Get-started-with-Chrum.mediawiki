@@ -22,8 +22,8 @@ In workflow file Chrum introduces three code structures:
 # REPLACE
 # ACTION
 # FORK_MERGE
-In case of any doubts, please refer to [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]] to check conversion of input file.
-It should be stressed in this place that transformations are done in the sequence above.
+In case of any doubts, please refer to [[Brief-Introduction-to-Chrum-Execution | (FAST) Get started with Chrum ]] to check how to process with an input file conversion or to [https://www.dropbox.com/s/2ytt0k97lkud8au/5-cut-project.mov the screencast about Chrum syntax ].
+It should be stressed in this place that '''transformations are done in the sequence above'''.
 ====== ACTION block ======
 In Apache Oozie each action block has the same pattern:<br />
 <code><action name="this_node"></code><br />
