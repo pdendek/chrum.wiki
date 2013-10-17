@@ -11,7 +11,7 @@ Chrum has been tested against:
 # [http://www.python.org/ Python] 2.7.3
 # [http://www.cloudera.com/content/cloudera/en/products/cdh.html Cloudera Hadoop] (Hadoop 2.0.0-cdh4.0.1)
 # [http://oozie.apache.org/ Oozie] (3.1.3-cdh4.0.1)
-As far as workflow generation is considered only appropriate Python version, with well formed workflow xml file with Chrum syntax and Oozie propertie file, is needed. 
+As far as workflow generation is considered only appropriate Python version, with well formed workflow xml file with Chrum syntax and Oozie properties file, is needed. 
 
 When Chrum Execution Manager is considered it should be stressed that communication with HDFS and Oozie is done, hence commands used follows requirements of Hadoop 2.0.0-cdh4.0.1 and Oozie 3.1.3-cdh4.0.1. 
 
@@ -104,11 +104,11 @@ Having those information CEM creates
 copy scripts and libraries to the given localization in HDFS and generates ignition scripts in local file system (pointed in Chrum Config). Then you can execute one variant of configuration or all of them. Files needed for each execution are stored on HDFS (<code>$HDFS/$PROJECT_NAME/$COMPILATION_TIME/$PARAMETERS_COMBINATION/$EXECUTION_TIME</code>). Also a folder <code>results</code> is created, where you can save your results (<code>$HDFS/$PROJECT_NAME/$COMPILATION_TIME/$PARAMETERS_COMBINATION/$EXECUTION_TIME/results</code>)
 
 == How To Prepare Files ==
-==== Chrum Config Prepararion ====
+==== Chrum Config Preparation ====
 Follow instruction from [[Get-started-with-Chrum#experiment-management | this section]]
-==== Workflow Prepraration ====
+==== Workflow Preparation ====
 Follow instruction from [[Get-started-with-Chrum#workflow-generation | this section]]
-==== Workflow Properties Prepraration ====
+==== Workflow Properties Preparation ====
 Create regular property file for Oozie.<br />
 Normally you can define variable and its value by a string <code>var=val1</code> or using variables defined earlier <code>var2=${var1}/results</code><br />
 If you are going to use CEM you may assign multiple values to a variable in the following way <code>@var@ val1 val2     val15</code><br />
