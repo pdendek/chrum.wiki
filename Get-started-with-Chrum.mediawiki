@@ -115,5 +115,5 @@ If you are going to use CEM you may assign multiple values to a variable in the 
 Remember that during CEM execution additional variables are created, which are:
 # <code>COMPILATION_TIME</code>, e.g. <code>COMPILATION_TIME=1363880958.2</code>
 # <code>PARAMETER_COMBINATION<code>, e.g. <code>PARAMETER_COMBINATION=1,10,0.1,lzo,5,3</code>
-# <code>EXECUTION_TIME</code>, e.g. <code>COMPILATION_TIME=1363880958.4</code>
+# <code>EXECUTION_TIME</code>, e.g. <code>EXECUTION_TIME=1363880958.4</code>
 so you may assume that they exist and use them e.g. for other variables composition
